@@ -1,0 +1,24 @@
+services:
+  game:
+    image: nginx:1.27-alpine
+    container_name: stepbot-game
+    ports:
+      - "8090:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - levels
+    restart: unless-stopped
+
+  # Level service: pure data. Add levels/2.json and it is instantly
+  # available at /api/levels/2.json — the game engine never changes.
+  levels:
+    image: nginx:1.27-alpine
+    container_name: stepbot-levels
+    volumes:
+      - ./levels:/usr/share/nginx/html:ro
+      - ./levels.nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    expose:
+      - "80"
+    restart: unless-stopped

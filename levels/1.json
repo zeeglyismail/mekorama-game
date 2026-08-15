@@ -1,0 +1,32 @@
+{
+  "name": "First Steps",
+  "size": 8,
+  "default": { "h": 2, "top": "dirt" },
+  "cells": [
+    { "rect": [0, 0, 7, 2], "h": 4, "top": "grass" },
+    { "at": [0, 3], "h": 3, "top": "stone", "stair": "-z" },
+    { "at": [0, 2], "h": 4, "top": "stone", "stair": "-z" },
+    { "rect": [4, 3, 6, 4], "h": 4, "top": "tile", "platform": true },
+    { "at": [2, 0], "h": 4, "top": "grass", "blocked": true },
+    { "at": [3, 0], "h": 4, "top": "grass", "blocked": true },
+    { "at": [4, 0], "h": 4, "top": "grass", "blocked": true },
+    { "at": [2, 1], "h": 4, "top": "grass", "blocked": true },
+    { "at": [4, 1], "h": 4, "top": "grass", "blocked": true },
+    { "at": [3, 1], "h": 4, "top": "stone" },
+    { "at": [7, 0], "h": 4, "top": "grass", "blocked": true }
+  ],
+  "start": { "x": 3, "z": 6 },
+  "goal": { "x": 3, "z": 1 },
+  "entities": [
+    {
+      "type": "house",
+      "walls": [[2, 0], [3, 0], [4, 0], [2, 1], [4, 1]],
+      "brick": [[2, 1]],
+      "roof": { "x": 3, "z": 0.5, "w": 3.4, "d": 2.4, "h": 1.2 },
+      "chimney": [2.35, 0.5],
+      "door": [3, 0.55]
+    },
+    { "type": "star" },
+    { "type": "windmill", "at": [7, 0] }
+  ]
+}

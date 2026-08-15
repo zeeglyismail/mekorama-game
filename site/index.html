@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>StepBot — Level 1</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: "Segoe UI", system-ui, sans-serif; }
+  body { background: linear-gradient(#b8dce8 0%, #dff0ee 55%, #f4f7ef 100%); }
+  #app { position: fixed; inset: 0; touch-action: none; }
+  .hud { position: fixed; top: 14px; left: 0; right: 0; text-align: center; pointer-events: none; color: #23485a; }
+  .hud h1 { margin: 0; font-size: 22px; letter-spacing: 2px; }
+  .hud p  { margin: 2px 0 0; font-size: 13px; opacity: .75; }
+  #hint { position: fixed; bottom: 16px; left: 0; right: 0; text-align: center; font-size: 13px; color: #23485a; opacity: .7; pointer-events: none; }
+  #win {
+    position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    background: rgba(20, 50, 65, .45); backdrop-filter: blur(2px);
+  }
+  #win .card {
+    background: #fff; border-radius: 14px; padding: 28px 40px; text-align: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,.25);
+  }
+  #win h2 { margin: 0 0 6px; color: #23485a; }
+  #win p { margin: 0 0 16px; color: #557; font-size: 14px; }
+  #win button {
+    border: 0; background: #ff8c42; color: #fff; font-size: 15px; font-weight: 600;
+    padding: 10px 26px; border-radius: 999px; cursor: pointer;
+  }
+  #win button:hover { background: #f07b2e; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="hud">
+  <h1>STEPBOT</h1>
+  <p>Level 1 — First Steps</p>
+</div>
+<div id="hint">Tap a block to walk &nbsp;·&nbsp; drag to rotate &nbsp;·&nbsp; scroll to zoom</div>
+<div id="win">
+  <div class="card">
+    <h2>Level Complete!</h2>
+    <p>StepBot reached the star.</p>
+    <button id="replay">Play again</button>
+  </div>
+</div>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
